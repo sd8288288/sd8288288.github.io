@@ -222,18 +222,6 @@ footer{margin-top:20px;border-top:1px solid var(--line);padding:18px 0 24px;colo
 footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer b{color:var(--txt-2)}
 
-/* ---------- 搜索 ---------- */
-.search{
-  display:flex;align-items:center;gap:10px;
-  background:var(--panel);border:1px solid var(--line);border-radius:9px;
-  padding:8px 12px;margin-bottom:14px;
-}
-.search input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--txt);font-size:16px;font-family:var(--font)}
-.search input::placeholder{color:var(--txt-3)}
-.search .cnt{font-family:var(--mono);font-size:12px;color:var(--txt-3)}
-.card.hide,.combo-card.hide{display:none}
-.group.hide{display:none}
-
 /* ---------- 响应式 ---------- */
 @media(max-width:900px){
   .databar{grid-template-columns:repeat(2,1fr)}
@@ -333,7 +321,6 @@ footer b{color:var(--txt-2)}
 <section id="rules">
   <div class="sec-head">
     <div class="sec-title"><span class="sec-idx">01</span><h2>三条冲突规则</h2></div>
-    <div class="sec-desc">所有清单的地基 · 01:53–06:29</div>
   </div>
   <div class="rules">
     <div class="rule">
@@ -365,7 +352,6 @@ footer b{color:var(--txt-2)}
 <section id="gear">
   <div class="sec-head">
     <div class="sec-title"><span class="sec-idx">02</span><h2>按职责备药</h2></div>
-    <div class="sec-desc">点击切换 · 支持搜索过滤</div>
   </div>
 
   <div class="tabs">
@@ -373,12 +359,6 @@ footer b{color:var(--txt-2)}
     <div class="tab" data-tab="phys"><span class="ic">02</span>物理 DPS</div>
     <div class="tab" data-tab="magic"><span class="ic">03</span>法系 DPS</div>
     <div class="tab" data-tab="tank"><span class="ic">04</span>坦克</div>
-  </div>
-
-  <div class="search">
-    <span style="color:var(--txt-3);font-family:var(--mono)">/</span>
-    <input id="q" type="text" placeholder="搜索药剂 / 食物 / 效果，例如：暴击、力量、法伤…">
-    <span class="cnt" id="cnt">显示中</span>
   </div>
 
   <!-- 治疗 -->
@@ -551,33 +531,8 @@ footer b{color:var(--txt-2)}
       document.querySelectorAll('.panel.active .card, .panel.active .combo-card').forEach(function(el){
         el.style.opacity=1;el.style.transform='none';
       });
-      filter();
     });
   });
-
-  // 搜索过滤
-  var q = document.getElementById('q');
-  var cnt = document.getElementById('cnt');
-  function filter(){
-    var kw = q.value.trim().toLowerCase();
-    var active = document.querySelector('.panel.active');
-    if(!active) return;
-    var items = active.querySelectorAll('.card, .combo-card');
-    var shown = 0;
-    items.forEach(function(it){
-      var hit = !kw || it.textContent.toLowerCase().indexOf(kw) >= 0;
-      it.classList.toggle('hide', !hit);
-      if(hit) shown++;
-    });
-    // 隐藏空分组
-    active.querySelectorAll('.group').forEach(function(g){
-      var visible = g.querySelectorAll('.card:not(.hide), .combo-card:not(.hide)');
-      g.classList.toggle('hide', visible.length === 0 && !!kw);
-    });
-    cnt.textContent = kw ? ('匹配 ' + shown + ' 项') : ('显示中 ' + items.length + ' 项');
-  }
-  q.addEventListener('input', filter);
-  filter();
 
   // 滚动渐入
   var io = new IntersectionObserver(function(entries){
